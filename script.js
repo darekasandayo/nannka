@@ -1,4 +1,21 @@
 import * as THREE from "./build/three.module.js";
 
-document.querySelector("#game").textContent =
-  "Three.js 起動成功！ Version: " + THREE.REVISION;
+scene.add(grid);
+
+function animate() {
+  requestAnimationFrame(animate);
+  rerender.render(scene, camera);
+}
+
+animate()
+
+window.addEventListener("resize", () => {
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    const aspect = window.innerWidth / window.innerHeight;
+
+    camera.left = -12 * aspect;
+    camera.right = 12 * aspect;
+    camera.top = 12;
+    camera.bottom = -12;
+    camera.updateProjectionMatrix();
+});
