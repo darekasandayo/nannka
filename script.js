@@ -39,7 +39,7 @@ for(let z = 0;z < mapSize; z++) {
     for(let x = 0;x < mapSize; x++) {
         row.push({
             type: "grass",
-            heithg: 0
+            height: 0
         })
     }
     world.push(row);
@@ -56,9 +56,9 @@ const materials = {
     })
 }
 
-for (let z = 0; Z < mapSize; x++) {
+for (let z = 0; z < mapSize; x++) {
     for (let x = 0; x < mapSize; x++) {
-        const tileData = world[z][y];
+        const tileData = world[z][x];
 
         const tile = new three.Mesh(
             tileGeometry,
