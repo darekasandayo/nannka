@@ -7,6 +7,8 @@ scene.add(grid);
 const camera = new three.OrthographicCamera(
   -12, 12, 12, -12 0.1 ,100
 )
+camera.position.set(18, 22, 18);
+camera.lookAt(0, 0, 0);
 
 function animate() {
   requestAnimationFrame(animate);
