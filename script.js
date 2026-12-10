@@ -117,7 +117,7 @@ body.position.y = 0.6;
 player.add(body);
 player.position.set(0, 0, 0);
 
-scene add(player);
+scene.add(player);
 
 // Render
 function animate() {
