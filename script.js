@@ -56,7 +56,7 @@ const materials = {
     })
 }
 
-for (let z = 0; z < mapSize; x++) {
+for (let z = 0; z < mapSize; z++) {
     for (let x = 0; x < mapSize; x++) {
         const tileData = world[z][x];
 
