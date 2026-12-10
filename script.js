@@ -46,8 +46,8 @@ for(let z = 0;z < mapSize; z++) {
 }
 
 for (let x = 4; x < 12; x++) {
-    world[3][x].type = "sand";
-    world[4][x].type = "sand";
+    world[2][x].type = "sand";
+    world[5][x].type = "sand";
 }
 
 const tileGeometry = new three.BoxGeometry(1, 1, 1);
