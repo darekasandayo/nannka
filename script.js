@@ -41,12 +41,13 @@ for(let z = 0;z < mapSize; z++) {
             type: "grass",
             height: 0
         })
-        for (let x = 4; x < 12; x++) {
-            world[3][x].type = "sand";
-            world[4][x].type = "sand";
-        }
     }
     world.push(row);
+}
+
+for (let x = 4; x < 12; x++) {
+    world[3][x].type = "sand";
+    world[4][x].type = "sand";
 }
 
 const tileGeometry = new three.BoxGeometry(1, 1, 1);
