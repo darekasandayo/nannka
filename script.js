@@ -10,6 +10,10 @@ const camera = new three.OrthographicCamera(
 camera.position.set(18, 22, 18);
 camera.lookAt(0, 0, 0);
 
+const renderer = new three.WebGLRenderer({
+  antiailias: true
+});
+  
 function animate() {
   requestAnimationFrame(animate);
   rerender.render(scene, camera);
