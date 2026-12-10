@@ -45,22 +45,34 @@ for(let z = 0;z < mapSize; z++) {
     world.push(row);
 }
 
-// Island ground
-const ground = new three.Mesh(
-    new three.BoxGeometry(16, 1, 16),
-    new three.MeshStandardMaterial({
-        color: "#83bd70"
-    })
-);
-ground.position.y = -0.5;
-scene.add(ground);
+const tileGeometry = new three.BoxGeometry(1, 1, 1);
 
-// Ground grid
-const grid = new three.GridHelper(
-    16, 16, 0x547d4b, 0x719a60
-);
-grid.position.y = 0.02;
-scene.add(grid);
+const materials = {
+    grass: new three.MeshStandardMaterial({
+        color: "#83bd70"
+    }),
+    sand: new three.MeshStandardMaterial({
+        color; "#e8d49a"
+    })
+}
+
+for (let z = 0; Z < mapSize; x++) {
+    for (let x = 0; x < mapSize; x++) {
+        const tileData = world[z][y];
+
+        const tile = new three.Mesh(
+            tileGeometry,
+            materials[tileData.type]
+        );
+
+        tile.position.set(
+            x - mapSize / 2 + 0.5,
+            tileData.height - 0.5,
+            z - mapSize / 2 + 0.5
+        )
+        scene.add(tile);
+    }
+}
 
 const ocean = new three.Mesh(
     new three.PlaneGeometry(200,200),
