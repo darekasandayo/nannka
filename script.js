@@ -47,6 +47,18 @@ const grid = new three.GridHelper(
 grid.position.y = 0.02;
 scene.add(grid);
 
+const ocean = new three.Mesh(
+    new three.PlaneGeometry(200,200),
+    new three.MeshStandardMaterial({
+        color: "#45b9d0",
+        roughness:0.8
+    })
+);
+ocean.roatation.x = -Math.PI / 2;
+ocean.position = -0,9;
+
+scene.add(ocean);
+
 // Render
 function animate() {
     requestAnimationFrame(animate);
