@@ -101,6 +101,21 @@ ocean.position.y = -0.9;
 
 scene.add(ocean);
 
+//player
+cosnt player = new three.Group();
+
+const body = new three.Mesh(
+    new three.BoxGeometry(0.6, 1.2, 0.6),
+    new three.MeshStandardMaterial({color: "#e9a66b"})
+);
+
+body.position.y = 0.6;
+
+player.add(body);
+player.position.set(0, 0, 0);
+
+scene add(player);
+
 // Render
 function animate() {
     requestAnimationFrame(animate);
