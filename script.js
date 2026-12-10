@@ -30,6 +30,21 @@ const sunlight = new three.DirectionalLight(0xffffff, 2);
 sunlight.position.set(10, 20, 10);
 scene.add(sunlight);
 
+const mapSize = 16;
+const world = [];
+
+for(let z = 0;z < mapSize; z++) {
+    const row = [];
+
+    for(let x = 0;x < mapSize; x++) {
+        row.push({
+            type: "grass",
+            heithg: 0
+        })
+    }
+    world.push(row);
+}
+
 // Island ground
 const ground = new three.Mesh(
     new three.BoxGeometry(16, 1, 16),
