@@ -1,8 +1,12 @@
 import * as three from "./build/three.module.js";
 
 const scene = three.Scene();
-scene.background = new three.color(#B8DCE8);
+scene.background = new three.color("#B8DCE8");
 scene.add(grid);
+
+const camera = new three.OrthographicCamera(
+  -12, 12, 12, -12 0.1 ,100
+)
 
 function animate() {
   requestAnimationFrame(animate);
