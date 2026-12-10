@@ -5,10 +5,13 @@ import * as three from "./build/three.module.js";
 const scene = new three.Scene();
 scene.background = new three.Color("#b8dce8");
 
-// Camera
 const camera = new three.PerspectiveCamera(//PerspectiveCameraは遠近有り、OrthographicCameraは無し
-    -12, 12, 12, -12, 0.1, 100
+    50,                              // 視野角
+    window.innerWidth / window.innerHeight, // 縦横比
+    0.1,                             // 描画開始距離
+    100                              // 描画終了距離
 );
+
 camera.position.set(18, 22, 18);
 camera.lookAt(0, 0, 0);
 
