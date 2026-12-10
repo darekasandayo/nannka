@@ -52,7 +52,7 @@ const materials = {
         color: "#83bd70"
     }),
     sand: new three.MeshStandardMaterial({
-        color; "#e8d49a"
+        color: "#e8d49a"
     })
 }
 
