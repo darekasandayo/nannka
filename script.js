@@ -6,7 +6,7 @@ const scene = new three.Scene();
 scene.background = new three.Color("#b8dce8");
 
 // Camera
-const camera = new three.OrthographicCamera(
+const camera = new three.PerspectiveCamera(//PerspectiveCameraは遠近有り、OrthographicCameraは無し
     -12, 12, 12, -12, 0.1, 100
 );
 camera.position.set(18, 22, 18);
