@@ -54,8 +54,8 @@ const ocean = new three.Mesh(
         roughness:0.8
     })
 );
-ocean.roatation.x = -Math.PI / 2;
-ocean.position = -0,9;
+ocean.rotation.x = -Math.PI / 2;
+ocean.position.y = -0.9;
 
 scene.add(ocean);
 
