@@ -1,26 +1,61 @@
+
 import * as three from "./build/three.module.js";
 
-const scene = three.Scene();
-scene.background = new three.color("#B8DCE8");
-scene.add(grid);
+// Scene
+const scene = new three.Scene();
+scene.background = new three.Color("#b8dce8");
 
+// Camera
 const camera = new three.OrthographicCamera(
-  -12, 12, 12, -12 0.1 ,100
-)
+    -12, 12, 12, -12, 0.1, 100
+);
 camera.position.set(18, 22, 18);
 camera.lookAt(0, 0, 0);
 
+// Renderer
 const renderer = new three.WebGLRenderer({
-  antiailias: true
+    antialias: true
 });
-  
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+document.querySelector("#game").appendChild(renderer.domElement);
+
+// Lights
+const ambient = new three.HemisphereLight(
+    0xffffff, 0x71865b, 2
+);
+scene.add(ambient);
+
+const sunlight = new three.DirectionalLight(0xffffff, 2);
+sunlight.position.set(10, 20, 10);
+scene.add(sunlight);
+
+// Island ground
+const ground = new three.Mesh(
+    new three.BoxGeometry(16, 1, 16),
+    new three.MeshStandardMaterial({
+        color: "#83bd70"
+    })
+);
+ground.position.y = -0.5;
+scene.add(ground);
+
+// Ground grid
+const grid = new three.GridHelper(
+    16, 16, 0x547d4b, 0x719a60
+);
+grid.position.y = 0.02;
+scene.add(grid);
+
+// Render
 function animate() {
-  requestAnimationFrame(animate);
-  rerender.render(scene, camera);
+    requestAnimationFrame(animate);
+    renderer.render(scene, camera);
 }
 
-animate()
+animate();
 
+// Resize
 window.addEventListener("resize", () => {
     renderer.setSize(window.innerWidth, window.innerHeight);
     const aspect = window.innerWidth / window.innerHeight;
