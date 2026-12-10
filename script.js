@@ -45,9 +45,19 @@ for(let z = 0;z < mapSize; z++) {
     world.push(row);
 }
 
-for (let x = 4; x < 12; x++) {
-    world[2][x].type = "sand";
-    world[5][x].type = "sand";
+// Generate Beach
+for (let z = 0; z < mapSize; z++) {
+    for (let x = 0; x < mapSize; x++) {
+
+        if (
+            x === 0 ||
+            z === 0 ||
+            x === mapSize - 1 ||
+            z === mapSize - 1
+        ) {
+            world[z][x].type = "sand";
+        }
+    }
 }
 
 const tileGeometry = new three.BoxGeometry(1, 1, 1);
