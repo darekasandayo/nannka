@@ -1,5 +1,7 @@
-import * as THREE from "./build/three.module.js";
+import * as three from "./build/three.module.js";
 
+const scene = three.Scene();
+scene.background = new three.color(#B8DCE8);
 scene.add(grid);
 
 function animate() {
