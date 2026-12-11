@@ -38,6 +38,22 @@ function movePlayer(delta) {
     }
 }
 
+function updateCamera() {
+    const targetPosition = new three.Vector3(
+        player.position.x,
+        player.position.y + 8;
+        player.position.z + 10
+    );
+
+    camera.positon.lerp(targetPosition, 0.08);
+
+    camera.lookAt(
+        player.position.x,
+        player.position.y + 0.5,
+        player.position.z
+    );
+};
+
 // Scene
 const scene = new three.Scene();
 scene.background = new three.Color("#b8dce8");
@@ -49,7 +65,7 @@ const camera = new three.PerspectiveCamera(//PerspectiveCameraは遠近有り、
     100                              // 描画終了距離
 );
 
-camera.position.set(18, 22, 18);
+camera.position.set(0, 8, 18);
 camera.lookAt(0, 0, 0);
 
 // Renderer
@@ -163,6 +179,7 @@ function animate() {
     const delta = Math.min(clock.getDelta(), 0.05);
 
     movePlayer(delta);
+    updateCamera();
 
     renderer.render(scene, camera);
 }
