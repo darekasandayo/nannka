@@ -1,6 +1,43 @@
 
 import * as three from "./build/three.module.js";
 
+const keys = {};
+
+window.addEventListener("keydown", (event) => {
+    keys[event.key.toLowerCase()] = true;
+});
+
+window.addEventListener("keyup", (event) => {
+    keys[event.key.toLowerCase()] = false;
+});
+
+// Movement
+const clock = new three.Clock();
+
+function movePlayer(delta) {
+    const speed = 4;
+
+    let moveX = 0;
+    let moveZ = 0;
+
+    if (keys["w"] || keys["arrowup"]) moveZ -= 1;
+    if (keys["s"] || keys["arrowdown"]) moveZ += 1;
+    if (keys["a"] || keys["arrowleft"]) moveX -= 1;
+    if (keys["d"] || keys["arrowright"]) moveX += 1;
+
+    const length = Math.sqrt(moveX * moveX + moveZ * moveZ);
+
+    if (length > 0) {
+        moveX /= length;
+        moveZ /= length;
+
+        player.position.x += moveX * speed * delta;
+        player.position.z += moveZ * speed * delta;
+
+        player.rotation.y = Math.atan2(moveX, moveZ);
+    }
+}
+
 // Scene
 const scene = new three.Scene();
 scene.background = new three.Color("#b8dce8");
