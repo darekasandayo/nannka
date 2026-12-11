@@ -159,6 +159,11 @@ scene.add(player);
 // Render
 function animate() {
     requestAnimationFrame(animate);
+
+    const delta = Math.min(clock.getDelta(), 0.05);
+
+    movePlayer(delta);
+
     renderer.render(scene, camera);
 }
 
